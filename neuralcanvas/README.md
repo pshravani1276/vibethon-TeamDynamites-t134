@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NeuralCanvas
 
-## Getting Started
+The NeuralCanvas application is a Next.js 16 App Router project for interactive AI and machine-learning education. It combines structured learning routes, Supabase-backed authentication/data helpers, interactive quizzes and games, simulations, a Python playground, and animated visual components.
 
-First, run the development server:
+For the complete product overview, architecture, database notes, environment setup, and responsible deployment checklist, see the [repository README](../../README.md).
+
+## Requirements
+
+- Node.js compatible with Next.js 16
+- npm
+- Supabase project credentials for authentication and persisted data
+
+## Local development
+
+From this directory:
+
+```bash
+npm install
+```
+
+Create a `.env.local` file:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
+```
+
+Then run:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm start` | Start production server |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## Main source directories
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app/` — application routes for learning, authentication, dashboard, quizzes, games, simulations and progress.
+- `src/components/` — shared navigation, authentication provider, animated visuals and UI components.
+- `src/lib/` — Supabase client, authentication/data helpers, and Pyodide integration.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Supabase setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The application expects Supabase configuration in `.env.local`. The root repository includes `supabase_fix.sql`, which adds selected profile columns; it is not a full database migration. Set up the remaining tables and Row Level Security policies required by the data helpers. Never expose a service-role key in browser code or a `NEXT_PUBLIC_*` variable.
 
-## Deploy on Vercel
+## Important implementation note
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The root-level `Vibethon_PRD.md` describes intended hackathon requirements. It is a planning document; confirm feature behavior in the application and test all external-service integrations before presenting every planned item as complete or production-ready.
